@@ -175,8 +175,31 @@ def sweep_poll_sleep_s(
     """
     remaining = frame_s - (now - last_draw)
     return min(poll_s, max(0.0, remaining))
-BOOT_SPLASH_S = 3
-DISCLAIMER_AUTO_CONTINUE_S = 8
+_SPLASH_LOGO = None  # None = not loaded yet, False = unavailable
+
+
+def _draw_custom_splash(surface) -> bool:
+    """Draw the custom logo splash. Returns False if the logo can't be loaded."""
+    global _SPLASH_LOGO
+    w, h = surface.get_size()
+    if _SPLASH_LOGO is None:
+        try:
+            path = os.path.join(os.path.dirname(__file__), "assets", "splash_logo.png")
+            img = pygame.image.load(path).convert_alpha()
+            target = min(w, h)
+            iw, ih = img.get_size()
+            k = target / max(iw, ih)
+            _SPLASH_LOGO = pygame.transform.smoothscale(img, (int(iw * k), int(ih * k)))
+        except Exception:
+            _SPLASH_LOGO = False
+    if not _SPLASH_LOGO:
+        return False
+    surface.fill((0, 0, 0))
+    surface.blit(_SPLASH_LOGO, _SPLASH_LOGO.get_rect(center=(w // 2, h // 2)))
+    return True
+    
+BOOT_SPLASH_S = 5
+DISCLAIMER_AUTO_CONTINUE_S = 1
 AUTO_IDLE_MIN_RADAR_S = 5
 OFF_HOURS_TOUCH_WAKE_S = 300
 # Touching the blacked-out quiet-hours radar relights it briefly.
@@ -1126,7 +1149,8 @@ class RoundTouchDisplay:
             return
 
         if time.time() < self._boot_until:
-            details.draw_details(self.surface, boot_splash=True)
+            if not _draw_custom_splash(self.surface):
+                details.draw_details(self.surface, boot_splash=True)
             self._draw_reboot_progress_overlay()
             draw.apply_round_bezel(self.surface)
             self._present()
