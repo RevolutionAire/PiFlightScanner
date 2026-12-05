@@ -751,6 +751,10 @@ class RoundTouchDisplay:
         """Arm / expire remembered auto-continue while the gate is up."""
         if self.screen != SCREEN_DISCLAIMER or self._session_unlocked:
             return
+        # Local fork: skip the screen entirely when acceptance was remembered.
+        if self._disclaimer_remembered_boot:
+            self._accept_safety_disclaimer(from_auto=True)
+            return    
         self._arm_disclaimer_countdown_if_needed()
         if (
             self._disclaimer_deadline is not None
