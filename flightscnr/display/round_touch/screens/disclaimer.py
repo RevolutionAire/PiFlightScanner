@@ -26,14 +26,14 @@ logger = logging.getLogger("flightscnr.display")
 # ---------------------------------------------------------------------------
 TITLE = "NOT FOR SAFETY CRITICAL USE"
 
-#PARAGRAPHS = [
-#   "Do not use FlightScnrPi for safety-critical applications, navigation, "
-#    "or any decision where lives or aircraft depend on it.",
-#    #"FlightScnrPi is not certified, cleared, or approved by any aviation authority.",
-#    "It depends on third-party APIs. Uptime, accuracy,"
-#    "and availability are not guaranteed.",
-#    "This is a hobby project for avgeeks like you for entertainment and curiosity only.",
-#    "By continuing you acknowledge these limits.",
+PARAGRAPHS = [
+   "Do not use FlightScnrPi for safety-critical applications, navigation, "
+    "or any decision where lives or aircraft depend on it.",
+    #"FlightScnrPi is not certified, cleared, or approved by any aviation authority.",
+    "It depends on third-party APIs. Uptime, accuracy,"
+    "and availability are not guaranteed.",
+    "This is a hobby project for avgeeks like you for entertainment and curiosity only.",
+    "By continuing you acknowledge these limits.",
 ]
 
 # Shown under the body copy in a quieter style (edit or set to "" to hide).
